@@ -6,19 +6,30 @@ import org.openqa.selenium.support.ui.Select;
 
 public class ProductPage {
     WebDriver driver;
-    By dropdown = By.id("option");
-    By addToCartBtn = By.xpath("//button[text()='Add to cart']");
+
+
+    // Locators
+    private By addToCartButton = By.id("add-to-cart-sauce-labs-backpack");
+    private By cartIcon = By.className("shopping_cart_link");
+
 
     public ProductPage(WebDriver driver) {
         this.driver = driver;
     }
 
-    public void selectProduct(String option) {
-        Select select = new Select(driver.findElement(dropdown));
-        select.selectByVisibleText(option);
-    }
+
 
     public void addToCart() {
-        driver.findElement(addToCartBtn).click();
+        driver.findElement(addToCartButton).click();
+    }
+
+    public void goToCart() {
+        driver.findElement(cartIcon).click();
+    }
+
+    // Validation
+    public boolean isProductAdded() {
+        // After adding, button changes to "Remove"
+        return driver.findElement(By.id("remove-sauce-labs-backpack")).isDisplayed();
     }
 }

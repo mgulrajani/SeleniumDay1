@@ -5,9 +5,9 @@ import org.openqa.selenium.WebDriver;
 
 public class LoginPage {
     WebDriver driver;
-    By uname = By.id("uname");
-    By pwd = By.id("pwd");
-    By loginBtn = By.xpath("//input[@value='Login']");
+    By uname = By.id("user-name");
+    By pwd = By.id("password");
+    By loginBtn = By.id("login-button");
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
